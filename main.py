@@ -1,3 +1,11 @@
+import os, threading
+from http.server import HTTPServer, SimpleHTTPRequestHandler
+
+def run_dummy_server():
+    server = HTTPServer(("0.0.0.0", int(os.environ.get("PORT", 10000))), SimpleHTTPRequestHandler)
+    server.serve_forever()
+
+threading.Thread(target=run_dummy_server, daemon=True).start()
 import requests
 from telegram import Update
 from telegram.ext import (
