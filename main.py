@@ -1,3 +1,19 @@
+import threading
+import time
+import urllib.request
+
+
+def keep_alive():
+  while True:
+    time.sleep(600)  # Ждать 10 минут
+    try:
+      urllib.request.urlopen('https://my-tg-bot-e51h.onrender.com')
+    except Exception:
+      pass
+
+
+# Запускаем авто-пинг в фоновом потоке
+threading.Thread(target=keep_alive, daemon=True).start()
 import os, threading
 from http.server import HTTPServer, SimpleHTTPRequestHandler
 
